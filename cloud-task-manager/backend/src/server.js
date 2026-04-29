@@ -3,10 +3,8 @@ const pool = require("./config/db");
 
 const PORT = process.env.PORT || 5000;
 
-// 👇 INIT DATABASE
 async function initDB() {
   try {
-    // USERS TABLE (fixed)
     await pool.query(`
       CREATE TABLE IF NOT EXISTS users (
         id SERIAL PRIMARY KEY,
@@ -17,13 +15,16 @@ async function initDB() {
       );
     `);
 
-    // 👇 FIX EXISTING TABLE (VERY IMPORTANT)
     await pool.query(`
       ALTER TABLE users
       ADD COLUMN IF NOT EXISTS password_hash TEXT;
     `);
 
-    // PROJECTS TABLE
+    await pool.query(`
+      ALTER TABLE users
+      ALTER COLUMN password DROP NOT NULL;
+    `);
+
     await pool.query(`
       CREATE TABLE IF NOT EXISTS projects (
         id SERIAL PRIMARY KEY,
@@ -34,7 +35,6 @@ async function initDB() {
       );
     `);
 
-    // TASKS TABLE
     await pool.query(`
       CREATE TABLE IF NOT EXISTS tasks (
         id SERIAL PRIMARY KEY,
@@ -58,7 +58,7 @@ async function startServer() {
     await pool.query("SELECT NOW()");
     console.log("Database connected successfully");
 
-    await initDB(); // 👈 runs table setup
+    await initDB();
 
     app.listen(PORT, () => {
       console.log(`Server running on http://localhost:${PORT}`);
