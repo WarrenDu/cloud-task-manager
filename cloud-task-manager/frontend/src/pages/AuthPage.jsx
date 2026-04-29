@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { loginUser, registerUser } from "../services/api";
 
 function AuthPage({ onLogin }) {

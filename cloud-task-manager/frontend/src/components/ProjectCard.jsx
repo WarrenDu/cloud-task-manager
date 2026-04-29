@@ -1,3 +1,4 @@
+import React from "react";
 function ProjectCard({ project, selected, onSelect, onDelete }) {
   const total = Number(project.total_tasks || 0);
   const completed = Number(project.completed_tasks || 0);
